@@ -1,0 +1,34 @@
+[
+  {
+    "id": "c1",
+    "title": "WEB програмування",
+    "category": "Web",
+    "durationMin": 90,
+    "level": "beginner",
+    "tags": ["html", "css", "програмування"]
+  },
+  {
+    "id": "c2",
+    "title": "Python",
+    "category": "Web",
+    "durationMin": 120,
+    "level": "intermediate",
+    "tags": ["програмування", "мова"]
+  },
+  {
+    "id": "c3",
+    "title": "Теорія оптимального керування",
+    "category": "Математика",
+    "durationMin": 110,
+    "level": "intermediate",
+    "tags": ["рівняння", "диференційні","математика"]
+  },
+  {
+    "id": "c4",
+    "title": "Архітектура ІТ ",
+    "category": "Розробка",
+    "durationMin": 80,
+    "level": "advanced",
+    "tags": ["python", "ієрархія", "схема"]
+  }
+]

@@ -1,0 +1,6 @@
+fastapi
+uvicorn[standard]
+sqlalchemy
+pydantic
+jinja2             # Для роботи з шаблонами HTML
+python-multipart

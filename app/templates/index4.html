@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Назва Вашої Сторінки</title>
+    
+    <!-- ПРАВИЛЬНО: використовує Jinja2 -->
+    <link rel="stylesheet" href="{{ url_for('static', path='/css/styles.css') }}">
+    
+</head>
+<body>
+  <header class="site-header">
+    <nav class="container nav">
+      <a class="brand" href="#">📚 Courses</a>
+      <form id="searchForm" class="search" role="search" aria-label="Пошук курсів">
+        <label class="visually-hidden" for="q">Пошук</label>
+        <input id="q" name="q" type="search" placeholder="Пошук за назвою або тегами…" />
+        <button type="submit" class="btn">Знайти</button>
+      </form>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section aria-labelledby="filtersHeading" class="controls">
+      <h2 id="filtersHeading" class="section-title">Фільтри та сортування</h2>
+      <div class="grid-3">
+        <div>
+          <label for="levelFilter">Рівень</label>
+          <select id="levelFilter">
+            <option value="">Усі рівні</option>
+            <option value="beginner">beginner</option>
+            <option value="intermediate">intermediate</option>
+            <option value="advanced">advanced</option>
+          </select>
+        </div>
+        <div>
+          <label for="sortBy">Сортування</label>
+          <select id="sortBy">
+            <option value="durationAsc">Тривалість ↑</option>
+            <option value="durationDesc">Тривалість ↓</option>
+            <option value="titleAsc">Назва A–Z</option>
+            <option value="titleDesc">Назва Z–A</option>
+          </select>
+        </div>
+        <div class="inline-actions">
+          <button id="resetBtn" class="btn btn-ghost" type="button">Скинути</button>
+          <button id="openCreate" class="btn" type="button">+ Додати курс</button>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="listHeading">
+      <h2 id="listHeading" class="section-title">Курси</h2>
+      <div id="coursesGrid" class="grid-cards" role="list" aria-live="polite"></div>
+      <template id="courseCardTmpl">
+        <article class="card" role="listitem">
+          <header class="card-head">
+            <div>
+              <h3 class="card-title"></h3>
+              <div class="muted meta"></div>
+            </div>
+          </header>
+          <dl class="kv">
+            <div><dt>Категорія</dt><dd class="category"></dd></div>
+            <div><dt>Тривалість</dt><dd class="duration"></dd></div>
+            <div><dt>Рівень</dt><dd class="level"></dd></div>
+            <div><dt>Теги</dt><dd class="tags"></dd></div>
+          </dl>
+          <footer class="card-actions">
+            <button class="btn btn-ghost edit">Редагувати</button>
+            <button class="btn btn-danger delete">Видалити</button>
+          </footer>
+        </article>
+      </template>
+    </section>
+
+    <section aria-labelledby="formHeading" class="panel" id="formPanel" hidden>
+      <h2 id="formHeading" class="section-title">Форма курсу</h2>
+      <form id="courseForm" novalidate>
+        <input type="hidden" id="courseId" />
+        <div class="grid-2">
+          <div>
+            <label for="title">Назва*</label>
+            <input id="title" name="title" required minlength="2" />
+            <small class="error" id="err-title"></small>
+          </div>
+          <div>
+            <label for="category">Категорія*</label>
+            <input id="category" name="category" required />
+            <small class="error" id="err-category"></small>
+          </div>
+          <div>
+            <label for="durationMin">Тривалість (хв)*</label>
+            <input id="durationMin" name="durationMin" type="number" min="1" required />
+            <small class="error" id="err-durationMin"></small>
+          </div>
+          <div>
+            <label for="level">Рівень*</label>
+            <select id="level" name="level" required>
+              <option value="">— оберіть —</option>
+              <option value="beginner">beginner</option>
+              <option value="intermediate">intermediate</option>
+              <option value="advanced">advanced</option>
+            </select>
+            <small class="error" id="err-level"></small>
+          </div>
+          <div class="full">
+            <label for="tags">Теги (через кому)</label>
+            <input id="tags" name="tags" placeholder="html, css, js" />
+            <small class="error" id="err-tags"></small>
+          </div>
+        </div>
+        <div class="form-actions">
+          <button type="submit" class="btn">Зберегти</button>
+          <button type="button" id="cancelBtn" class="btn btn-ghost">Скасувати</button>
+        </div>
+        <div class="sr-only" aria-live="assertive" id="a11yStatus"></div>
+      </form>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container small muted">© 2025 Mini-SPA. Зроблено на HTML/CSS/JS.</div>
+  </footer>
+<script type="module" src="{{ url_for('static', path='/js/app.js') }}"></script>
+</body>
+</html>
